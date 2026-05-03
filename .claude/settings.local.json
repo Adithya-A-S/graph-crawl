@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(pip install:*)",
+      "Bash(playwright install:*)",
+      "Bash(python -c:*)",
+      "Bash(gh auth:*)",
+      "Bash(timeout 5 python:*)",
+      "Bash(printf:*)",
+      "Bash(PYTHONIOENCODING=utf-8 python:*)"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/mcp-web-crawler:latest', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/mcp-web-crawler:latest']
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'mcp-web-crawler'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/mcp-web-crawler:latest'
+      - '--region'
+      - '$_REGION'
+      - '--platform'
+      - 'managed'
+      - '--port'
+      - '8080'
+      - '--memory'
+      - '2Gi'
+      - '--timeout'
+      - '300'
+      - '--allow-unauthenticated'
+images:
+  - 'gcr.io/$PROJECT_ID/mcp-web-crawler:latest'
